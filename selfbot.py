@@ -31,8 +31,7 @@ class DiscordSelfbot:
         self.target_guild_name = config.SERVER_NAME
         self.target_channel_name = config.CHANNEL_NAME
         self.commands = config.COMMANDS
-        self.wait_time = config.WAIT_BETWEEN_COMMANDS
-        self.interval = config.RUN_EVERY
+        self.wait_time = config.WAIT_BETWEEN_EXECUTIONS
         self.is_running = False
         
         # Setup events
@@ -79,30 +78,29 @@ class DiscordSelfbot:
             
         logger.info("Starting command execution...")
         
-        for i, command in enumerate(self.commands):
-            try:
-                await self.target_channel.send(command)
-                logger.info(f"Sent: {command}")
-                
-                # Wait between commands (except after the last one)
-                if i < len(self.commands) - 1:
-                    logger.info(f"Waiting {self.wait_time} seconds...")
-                    await asyncio.sleep(self.wait_time)
-                    
-            except Exception as e:
-                logger.error(f"Error sending command '{command}': {e}")
+        try:
+            # Send both commands together
+            await self.target_channel.send("!!work")
+            logger.info("Sent: !!work")
+            await asyncio.sleep(1)  # Small delay between commands
+            
+            await self.target_channel.send("!!dep all")
+            logger.info("Sent: !!dep all")
+            
+        except Exception as e:
+            logger.error(f"Error sending commands: {e}")
         
         logger.info("Command execution completed")
     
     async def scheduler_loop(self):
-        """Main scheduler loop - runs every hour"""
-        logger.info("Scheduler started - will run every hour")
+        """Main scheduler loop - runs commands every 7 minutes"""
+        logger.info("Scheduler started - will run commands every 7 minutes")
         
         while True:
             try:
                 await self.send_commands()
-                logger.info(f"Next execution in {self.interval} seconds (1 hour)")
-                await asyncio.sleep(self.interval)
+                logger.info(f"Next execution in {self.wait_time} seconds (7 minutes)")
+                await asyncio.sleep(self.wait_time)
             except Exception as e:
                 logger.error(f"Error in scheduler loop: {e}")
                 await asyncio.sleep(60)  # Wait 1 minute before retrying

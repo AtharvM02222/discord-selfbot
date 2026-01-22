@@ -13,8 +13,7 @@ COMMANDS = [
 ]
 
 # Timing (in seconds)
-WAIT_BETWEEN_COMMANDS = 7 * 60  # 7 minutes
-RUN_EVERY = 60 * 60  # 1 hour
+WAIT_BETWEEN_EXECUTIONS = 7 * 60  # 7 minutes between each execution cycle
 
 # Safety settings
 MAX_RETRIES = 3

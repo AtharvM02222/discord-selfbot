@@ -8,9 +8,9 @@ This selfbot controls your Discord account to automatically send commands in spe
 - Logs into your Discord account
 - Finds "Ron Gaming" server
 - Goes to #casino channel  
-- Sends `!!work` and `!!dep all` commands
-- Waits 7 minutes between commands
-- Repeats every hour
+- Sends `!!work` then `!!dep all` (both together)
+- Waits 7 minutes
+- Repeats the cycle continuously
 
 ## Setup
 
